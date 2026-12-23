@@ -1,0 +1,246 @@
+
+<div class="space-y-6 p-6 mt-10">
+     <a
+      routerLink="/pendingRequest"
+      class="inline-flex my-8 cursor-pointer items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800"
+    >
+      <i class="fa-solid fa-arrow-left rtl:rotate-180"></i>
+      Back
+    </a>
+
+  <section class="rounded-2xl flex justify-between items-center  border border-slate-200 bg-white p-5 shadow-sm">
+    <div>
+        <!-- <p class="text-xs font-semibold uppercase tracking-wider text-teal-700">Corporate Portal</p> -->
+    <h1 class="mt-1 text-2xl font-bold text-slate-900">Details Request.</h1>
+    <p class="mt-1 text-sm text-slate-500">Employee registered under your company.</p>
+    </div>
+  </section>
+@if (detailsPending(); as emp) {
+  <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+
+    <!-- <div class="mb-6 border-b border-slate-100 pb-4">
+      <h2 class="text-lg font-bold text-slate-900">
+        Details Request
+      </h2>
+      <p class="mt-1 text-sm text-slate-500">
+       Request details and account information
+      </p>
+    </div> -->
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+      <div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+         Name
+        </p>
+        <p class="text-sm font-semibold text-slate-900">
+          {{ emp.clientName }}
+        </p>
+      </div>
+
+      <div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+          National ID
+        </p>
+        <p class="text-sm font-medium text-slate-700">
+          {{ emp.clientNI }}
+        </p>
+      </div>
+
+      <div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+         MobileNumber
+        </p>
+        <p class="text-sm font-bold text-emerald-600">
+          {{ emp.mobileNumber||'---' }}
+        </p>
+      </div>
+
+      <!-- <div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+          HR Name
+        </p>
+        <p class="text-sm font-medium text-slate-700">
+          {{ emp.hrName }}
+        </p>
+      </div> -->
+
+      <div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+          Created At
+        </p>
+        <p class="text-sm font-medium text-slate-700">
+          {{ emp.createdAt | date }}
+        </p>
+      </div>
+      <div>
+         <!-- <button
+                (click)="openModal(emp.clientId)"
+                class="bg-[#0f766e] cursor-pointer hover:bg-[#115e59] text-white px-5 py-2 rounded-lg transition cursor-pointer"
+              >
+                Approve/Reject
+              </button> -->
+      </div>
+
+      <!-- <div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+          Updated At
+        </p>
+        <p class="text-sm font-medium text-slate-700">
+          {{ emp.updatedAt ? (emp.updatedAt | date:'medium') : 'Not updated yet' }}
+        </p>
+      </div> -->
+
+      <!-- <div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+          Employee ID
+        </p>
+        <p class="break-all text-sm text-slate-600">
+          {{ emp.id }}
+        </p>
+      </div>
+
+      <div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+          Company ID
+        </p>
+        <p class="break-all text-sm text-slate-600">
+          {{ emp.companyId }}
+        </p>
+      </div> -->
+
+    </div>
+  </section>
+}
+
+</div>
+
+
+<div class="rounded-2xl border container ms-4 w-full max-w-sm border-slate-200 bg-white p-6 shadow-sm">
+  <div class="border-b border-slate-100 px-6 py-4">
+  <h2 class="text-lg font-bold text-slate-900">Actions</h2>
+  </div>
+ 
+@if(detailsPending(); as emp){
+    <button
+                (click)="openModal(emp.id)"
+                class="bg-[#0f766e] cursor-pointer hover:bg-[#115e59] text-white px-5 py-2 rounded-lg transition cursor-pointer"
+              >
+                Approve/Reject
+              </button>
+}
+
+
+</div>
+
+
+
+
+@if (showModal()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div class="w-full relative max-w-md rounded-xl bg-white p-6 shadow-xl">
+      <button
+        type="button"
+        (click)="closeModel()"
+        class="absolute right-4 cursor-pointer top-4 flex size-8 items-center justify-center rounded-full text-gray-400 transition hover:bg-gray-100 hover:text-gray-900"
+      >
+        ✕
+      </button>
+      @if (detailsPending(); as emp) {
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+      <div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+          Employee Name
+        </p>
+        <p class="text-sm font-semibold text-nowrap text-slate-900">
+          {{ emp.clientName }}
+        </p>
+      </div>
+
+      <div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+          National ID
+        </p>
+        <p class="text-sm font-medium text-slate-700">
+          {{ emp.clientNI }}
+        </p>
+      </div>
+
+      <!-- <div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+         MobileNumber
+        </p>
+        <p class="text-sm font-bold text-emerald-600">
+          {{ emp.mobileNumber||'---' }}
+        </p>
+      </div> -->
+      </div>
+
+      }
+      <!-- <h2 class="mb-2 text-xl font-bold text-gray-900">Action</h2>
+
+      <p class="mb-5 text-sm text-gray-500">Are you sure you want to approve this request?</p> -->
+      <form form class="px-6 py-5" [formGroup]="formAction" (ngSubmit)="AddAction()">
+        <div class="mb-5">
+          <label class="mb-3 block text-sm font-semibold text-gray-900"> Decision </label>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              (click)="formAction.patchValue({ isApproved: true })"
+              [class.!border-emerald-500]="formAction.value.isApproved === true"
+              [class.!bg-emerald-50]="formAction.value.isApproved === true"
+              [class.!text-emerald-700]="formAction.value.isApproved === true"
+              class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-4 py-4 font-semibold text-gray-600 transition"
+            >
+              ✓ Approve
+            </button>
+
+            <button
+              type="button"
+              (click)="formAction.patchValue({ isApproved: false })"
+              [class.!border-red-500]="formAction.value.isApproved === false"
+              [class.!bg-red-50]="formAction.value.isApproved === false"
+              [class.!text-red-700]="formAction.value.isApproved === false"
+              class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-4 py-4 font-semibold text-gray-600 transition"
+            >
+              ✕ Reject
+            </button>
+          </div>
+        </div>
+
+        @if (formAction.get('isApproved')?.value === true) {
+          <label class="mb-2 block text-sm font-medium text-gray-700"> Maximum Limit </label>
+          <input
+            type="number"
+            formControlName="maxLimit"
+            class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-blue-500"
+          />
+           <label class="mb-2 block text-sm font-medium text-gray-700">salary</label>
+          <input
+            type="number"
+            formControlName="salary"
+            class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-blue-500"
+          />
+        }
+        <div class="mt-6 flex justify-end gap-3">
+          <button
+            (click)="closeModel()"
+            class="rounded-lg cursor-pointer border border-gray-300 px-4 py-2 text-gray-700"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            /* (click)="executeAction()" */
+            class="rounded-lg cursor-pointer bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+          >
+            Confirm
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

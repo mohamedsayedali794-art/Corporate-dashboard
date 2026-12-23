@@ -1,0 +1,316 @@
+<div class="min-h-screen mt-4 bg-slate-50/80 p-4 sm:p-6 lg:p-8">
+  <div class="mx-auto max-w-5xl space-y-6">
+    <!-- Page Header -->
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+          <span>Corporates</span>
+          <span>/</span>
+          <span class="text-slate-900">Update Corporate</span>
+        </div>
+        <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Update Corporate</h1>
+        <p class="text-sm text-slate-500">Edit corporate profile and contract settings.</p>
+      </div>
+
+      <button
+        [routerLink]="['/Details-corporate',corporateId()]"
+        type="button"
+        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition hover:bg-slate-50 hover:text-slate-900 active:scale-[0.99]"
+      >
+        <svg
+          class="size-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"
+          />
+        </svg>
+        Back to List
+      </button>
+    </div>
+
+    <form class="space-y-6" [formGroup]="formUpdate" (ngSubmit)="submit()">
+      <!-- Section 1: Corporate Information -->
+      <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+        <div class="mb-6 border-b border-slate-100 pb-4">
+          <h2 class="text-base font-semibold text-slate-900">Corporate Information</h2>
+          <p class="mt-0.5 text-xs text-slate-500">
+            Basic identity, contact details, and company logo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Code -->
+          <div class="space-y-1.5">
+            <label class="block text-sm font-medium text-slate-700">
+              Code <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. CORP-001"
+              formControlName="Code"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+            />
+          </div>
+
+          <!-- Name -->
+          <div class="space-y-1.5">
+            <label class="block text-sm font-medium text-slate-700">
+              Name (English) <span class="text-rose-500">*</span>
+            </label>
+            <input
+              formControlName="Name"
+              type="text"
+              placeholder="Enter corporate name"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+            />
+          </div>
+
+          <!-- NameAr -->
+          <div class="space-y-1.5">
+            <label class="block text-sm font-medium text-slate-700">
+              Name (Arabic) <span class="text-rose-500">*</span>
+            </label>
+            <input
+              formControlName="NameAr"
+              type="text"
+              dir="rtl"
+              placeholder="أدخل اسم الشركة"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+            />
+          </div>
+
+          <!-- PhoneNumber -->
+          <div class="space-y-1.5">
+            <label class="block text-sm font-medium text-slate-700"> Phone Number </label>
+            <input
+              type="tel"
+              formControlName="PhoneNumber"
+              placeholder="+20 100 000 0000"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+            />
+          </div>
+
+          <!-- Address -->
+          <div class="space-y-1.5 md:col-span-2">
+            <label class="block text-sm font-medium text-slate-700"> Address </label>
+            <input
+              type="text"
+              formControlName="Address"
+              placeholder="Street, District, City"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+            />
+          </div>
+
+          <!-- Icon Upload -->
+          <div class="space-y-1.5 md:col-span-2 lg:col-span-3">
+            <label class="block text-sm font-medium text-slate-700"> Corporate Icon / Logo </label>
+            <label
+              class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 px-6 py-6 text-center transition hover:border-indigo-400 hover:bg-indigo-50/30"
+            >
+              <div
+                class="flex size-10 items-center justify-center rounded-full bg-white text-indigo-600 shadow-xs ring-1 ring-slate-200"
+              >
+                <svg
+                  class="size-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"
+                  />
+                </svg>
+              </div>
+              <div class="text-sm text-slate-600">
+                <span class="font-semibold text-indigo-600">Click to upload</span> or drag and drop
+              </div>
+              <p class="text-xs text-slate-400">PNG, JPG, SVG up to 2MB</p>
+              <input
+                type="file"
+                accept="image/*"
+                (change)="onFileSelected($event)"
+                class="hidden"
+              />
+              @if (iconPreview()) {
+                <img
+                  [src]="iconPreview()"
+                  alt="Corporate Logo"
+                  class="mt-3 size-16 rounded-full object-contain ring-1 ring-slate-200"
+                />
+              }
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Contract & Permissions -->
+      <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+        <div class="mb-6 border-b border-slate-100 pb-4">
+          <h2 class="text-base font-semibold text-slate-900">Contract</h2>
+          <p class="mt-0.5 text-xs text-slate-500">
+            Classification, contract status, and portal capabilities.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <!-- ContractTypeId -->
+          <div class="space-y-1.5">
+            <label class="block text-sm font-medium text-slate-700">
+              Contract Type <span class="text-rose-500">*</span>
+            </label>
+            <select
+              /* (ngModelChange)="changeContract($event)"
+              [ngModel]="selectedContractType()" */
+              formControlName="ContractTypeId"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+            >
+              <option [ngValue]="null">Select contract type</option>
+              @for (item of ContractType(); track item.id) {
+                <option [value]="item.id">{{ item.name }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- CategoryId -->
+          <div class="space-y-1.5">
+            <label class="block text-sm font-medium text-slate-700">
+              Category <span class="text-rose-500">*</span>
+            </label>
+            <select
+              formControlName="CategoryId"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+            >
+              <option [ngValue]="null">Select category</option>
+              @for (item of allCategories(); track item.id) {
+                <option [value]="item.id">{{ item.name }}</option>
+              }
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-sm font-medium text-slate-700">Contract Start Date</label>
+            <input
+              type="date"
+              formControlName="ContractStartDate"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+            />
+          </div>
+
+          <!-- ContractEndDate -->
+          <div class="space-y-1.5">
+            <label class="block text-sm font-medium text-slate-700">Contract End Date</label>
+            <input
+              type="date"
+              formControlName="ContractEndDate"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+            />
+          </div>
+        </div>
+
+        <!-- Boolean Toggles -->
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <!-- IsContractActive -->
+          <label
+            class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 transition hover:bg-slate-50"
+          >
+            <div>
+              <p class="text-sm font-medium text-slate-900">Active Contract</p>
+              <p class="text-xs text-slate-500">Enable corporate contract</p>
+            </div>
+            <input type="checkbox" formControlName="IsContractActive" class="peer sr-only" />
+            <div
+              class="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition peer-checked:bg-indigo-600 after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:shadow-xs after:transition-all peer-checked:after:translate-x-5"
+            ></div>
+          </label>
+
+          <!-- CanManageEmployees -->
+          <label
+            class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 transition hover:bg-slate-50"
+          >
+            <div>
+              <p class="text-sm font-medium text-slate-900">Manage Employees</p>
+              <p class="text-xs text-slate-500">Allow employee self-management</p>
+            </div>
+            <input type="checkbox" formControlName="CanManageEmployees" class="peer sr-only" />
+            <div
+              class="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition peer-checked:bg-indigo-600 after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:shadow-xs after:transition-all peer-checked:after:translate-x-5"
+            ></div>
+          </label>
+
+          <!-- SendNewClientRequests -->
+          <label
+            class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 transition hover:bg-slate-50"
+          >
+            <div>
+              <p class="text-sm font-medium text-slate-900">New Client Requests</p>
+              <p class="text-xs text-slate-500">Allow sending client requests</p>
+            </div>
+            <input formControlName="SendNewClientRequests" type="checkbox" class="peer sr-only" />
+            <div
+              class="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition peer-checked:bg-indigo-600 after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:shadow-xs after:transition-all peer-checked:after:translate-x-5"
+            ></div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 3: HR Representative -->
+      <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+        <div class="mb-6 border-b border-slate-100 pb-4">
+          <h2 class="text-base font-semibold text-slate-900">HR Representative</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Primary HR contact person for this corporate.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <!-- HrEmployeeName -->
+          <div class="space-y-1.5">
+            <label class="block text-sm font-medium text-slate-700"> HR Employee Name </label>
+            <input
+              type="text"
+              formControlName="HrEmployeeName"
+              placeholder="Enter HR full name"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+            />
+          </div>
+
+          <!-- HrEmployeeCode -->
+          <div class="space-y-1.5">
+            <label class="block text-sm font-medium text-slate-700"> HR Employee Code </label>
+            <input
+              type="text"
+              formControlName="HrEmployeeCode"
+              placeholder="e.g. HR-1024"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Actions -->
+      <div
+        class="flex flex-col-reverse gap-3 border-t border-slate-200/80 pt-4 sm:flex-row sm:items-center sm:justify-end"
+      >
+        <button
+          type="button"
+          [routerLink]="['/Details-corporate',corporateId()]"
+          class="rounded-xl border cursor-pointer border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition hover:bg-slate-50 active:scale-[0.99]"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 active:scale-[0.99]"
+        >
+           Update Corporate
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

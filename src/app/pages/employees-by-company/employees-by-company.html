@@ -1,0 +1,212 @@
+<div class="space-y-6 p-6 mt-10">
+  <a
+    routerLink="/pendingRequest"
+    class="inline-flex my-8 cursor-pointer items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800"
+  >
+    <i class="fa-solid fa-arrow-left rtl:rotate-180"></i>
+    Back
+  </a>
+<div class="mb-4 flex justify-end">
+     <button
+        (click)="openAddModal()"
+        class="flex items-center text-start  cursor-pointer mt-3 gap-2 rounded-full bg-teal-700 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800"
+      >
+        <svg
+          class="size-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2.5"
+        >
+          <path stroke-linecap="round" d="M12 5v14M5 12h14" />
+        </svg>
+        Add Employee
+      </button>
+</div>
+ 
+
+  <section
+    class="rounded-2xl flex justify-between items-center border border-slate-200 bg-white p-5 shadow-sm"
+  >
+    <div>
+      <!-- <p class="text-xs font-semibold uppercase tracking-wider text-teal-700">Corporate Portal</p> -->
+      <h1 class="mt-1 text-2xl font-bold text-slate-900">Employees</h1>
+      <p class="mt-1 text-sm text-slate-500">Employees registered under your company.</p>
+    </div>
+    <div class="relative">
+      <svg
+        class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <circle cx="11" cy="11" r="7" stroke-width="1.8" />
+        <path stroke-linecap="round" stroke-width="1.8" d="m16 16 4 4" />
+      </svg>
+
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="common.search......"
+        class="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 sm:w-64"
+      />
+      
+    </div>
+  </section>
+
+  <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+          <tr>
+            <th class="px-6 py-3">Name</th>
+            <th class="px-6 py-3">National ID</th>
+            <th class="px-6 py-3">Mobile Number</th>
+            <!-- <th class="px-6 py-3">Max Limit</th>
+            <th class="px-6 py-3">HR Name</th>
+            <th class="px-6 py-3">Created At</th> -->
+            <th class="px-6 py-3 text-center">Details</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (emp of employees() | search: searchTerm(); track emp.id) {
+            <tr class="hover:bg-slate-50">
+              <td class="px-6 py-4 font-medium text-slate-900">{{ emp.clientName }}</td>
+              <td class="px-6 py-4 font-mono text-slate-600">{{ emp.clientNI }}</td>
+              <td class="px-6 py-4 font-mono text-slate-600">
+                {{ emp.clientMobileNumber || '--' }}
+              </td>
+              <!-- <td class="px-6 py-4 text-slate-700">{{ emp.maxLimit | number }}</td>
+              <td class="px-6 py-4 text-slate-700">{{ emp.hrName }}</td>
+              <td class="px-6 py-4 text-slate-500">{{ emp.createdAt | date: 'MMM d, y' }}</td> -->
+              <td class="px-6 py-4 text-center">
+                <button
+                  [routerLink]="['/details-Employee', emp.id]"
+                  class="rounded-full cursor-pointer bg-teal-700 px-4 py-1.5 text-xs font-medium text-white hover:bg-teal-800"
+                >
+                  View
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="px-6 py-10 text-center text-slate-400">No employees found</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div
+      class="flex items-center justify-between border-t border-slate-100 px-6 py-3 text-xs text-slate-500"
+    >
+      <!-- <span>Page {{ pageIndex }} (Size: {{ pageSize }})</span>
+      <span>Showing {{ employees.length }} of {{ totalCount }}</span> -->
+    </div>
+  </section>
+</div>
+<!-- ****************popp add employee*********************************** -->
+@if (showAddModal()) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-md rounded-2xl bg-white shadow-xl" >
+      <!-- Header -->
+      <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Add Employee</h2>
+          <p class="text-xs text-slate-500">Enter the employee details below.</p>
+        </div>
+        <button
+          type="button"
+          (click)="closeAddModal()"
+          class="rounded-full cursor-pointer mt-3 p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+        >
+          <svg
+            class="size-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form [formGroup]="formAddEmployee" (ngSubmit)="AddEmployee()">
+        <div class="space-y-4 px-6 py-5">
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">National ID</label>
+            <input
+              type="text"
+              formControlName="clientNI"
+              maxlength="14"
+              placeholder="14 digits"
+              class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20"
+            />
+            @if (formAddEmployee.get('clientNI')?.touched && formAddEmployee.get('clientNI')?.invalid) {
+              <p class="mt-1 text-xs text-rose-600">National ID is required (14 digits).</p>
+            }
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Employee Name</label>
+            <input
+              type="text"
+              formControlName="clientName"
+              placeholder="Full name"
+              class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20"
+            />
+            @if (formAddEmployee.get('clientName')?.touched && formAddEmployee.get('clientName')?.invalid) {
+              <p class="mt-1 text-xs text-rose-600">Name is required.</p>
+            }
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="mb-1.5 block text-sm font-medium text-slate-700">Max Limit</label>
+              <input
+                type="number"
+                formControlName="maxLimit"
+                min="0"
+                placeholder="0"
+                class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20"
+              />
+            </div>
+            <div>
+              <label class="mb-1.5 block text-sm font-medium text-slate-700">Salary</label>
+              <input
+                type="number"
+                formControlName="salary"
+                min="0"
+                placeholder="0"
+                class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="flex justify-end gap-3 border-t border-slate-100 px-6 py-4">
+          <button
+            type="button"
+            (click)="closeAddModal()"
+            class="rounded-full cursor-pointer border border-slate-200 px-5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            [disabled]="formAddEmployee.invalid"
+            class="rounded-full cursor-pointer bg-teal-700 px-6 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+<!-- ****************popp add employee*********************************** -->
