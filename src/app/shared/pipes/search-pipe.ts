@@ -11,7 +11,7 @@ export class SearchPipe implements PipeTransform {
 
 
     return arr.filter(item => 
-     [item.clientName,item.clientNI].some(value => 
+     [item.clientName,item.clientNI,item.mobileNumber].some(value => 
         value.toString().toLowerCase().includes(term)
       ))
   

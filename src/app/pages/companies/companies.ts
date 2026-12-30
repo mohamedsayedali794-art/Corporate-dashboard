@@ -1,5 +1,5 @@
 
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, computed, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Allcorporate } from '../../core/services/allcorporate';
 import { Allcompanies } from '../../core/models/allcompanies';
@@ -26,7 +26,10 @@ export class Companies implements OnInit{
   sortdirection = signal<number|null>(null);
   showDeleteModal = signal<boolean>(false)
   selectedCompany = signal<Allcompanies| null>(null);
-  formdelete !:FormGroup
+  formdelete !:FormGroup;
+  totalCount = signal<number>(0);
+  totalPages = computed(() => Math.ceil(this.totalCount() / this.pageSize()));
+  pages = computed(() => Array.from({ length: this.totalPages() }, (_, i) => i + 1));
 
   ngOnInit(): void {
     this.getAllCompanies();
@@ -44,7 +47,8 @@ export class Companies implements OnInit{
     this.allcorporate.getAllcorporate(this.pageIndex(), this.pageSize(), this.selectedContractType(),this.selectedCategories(),this.sortdirection()).subscribe({
       next:(res:any)=>{
         console.log(res);
-        this.corporate.set(res.content.items)
+        this.corporate.set(res.content.items);
+        this.totalCount.set(res.content.totalCount);
         console.log(this.corporate());
         
       },
@@ -54,6 +58,12 @@ export class Companies implements OnInit{
       }
     })
   }
+
+  goToPage(page: number) {
+  if (page < 1 || page > this.totalPages() || page === this.pageIndex()) return;
+  this.pageIndex.set(page);
+  this.getAllCompanies();
+}
 
   getcontract(){
     this.allcorporate.getAllContractTypes().subscribe({

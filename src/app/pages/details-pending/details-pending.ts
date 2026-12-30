@@ -1,4 +1,4 @@
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Component, OnInit, signal } from '@angular/core';
 import { Requestpending } from '../../core/services/requestpending';
 import { CorporateRequest } from '../../core/models/corporate-request';
@@ -12,7 +12,7 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angul
   templateUrl: './details-pending.html',
 })
 export class DetailsPending implements OnInit{
-  constructor(private activatedRoute:ActivatedRoute,private requestpending:Requestpending,private fb:FormBuilder){}
+  constructor(private activatedRoute:ActivatedRoute,private requestpending:Requestpending,private fb:FormBuilder,private router:Router){}
   itemId!:string;
   detailsPending = signal<CorporateRequest|null>(null);
    selectedRequestId =signal<string|null>('');
@@ -65,31 +65,20 @@ closeModel(){
     if(this.formAction.invalid){
       return this.formAction.markAllAsTouched();
     }
-    const payload =
-    {
-      command :{
-        requestId : this.selectedRequestId(),
-      ...this.formAction.value
-      }
-    }
-  // const formValue = this.formAction.getRawValue();
-
-  // const payload = {
-  //   command: {
-  //     requestId: formValue.requestId,
-  //     isApproved: formValue.isApproved,
-  //     ...(formValue.isApproved
-  //       ? {
-  //           maxLimit: Number(formValue.maxLimit),
-  //           salary: Number(formValue.salary)
-  //         }
-  //       : {})
-  //   }
-  // };
-    this.requestpending.takeAction(payload).subscribe({
+    // const payload =
+    // {
+    //   command :{
+    //     requestId : this.selectedRequestId(),
+    //   ...this.formAction.value
+    //   }
+    // }
+    this.formAction.patchValue({requestId:this.selectedRequestId()});
+    this.requestpending.takeAction(this.formAction.value).subscribe({
       next:(res:any)=>{
         console.log(res);
         this.formAction.reset();
+        this.closeModel();
+        this.router.navigate(['/pendingRequest'])
         
       },
       error:(err)=>{

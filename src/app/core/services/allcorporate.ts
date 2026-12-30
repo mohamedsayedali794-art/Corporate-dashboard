@@ -26,6 +26,7 @@ export class Allcorporate {
         return this.http.get(`${environment.baseUrl}CorporatePortal/GetAllCorporates`,{params})
     }
 
+
     getAllContractTypes(){
         return this.http.get(`${environment.baseUrl}CorporatePortal/GetAllContractTypes`)
     }

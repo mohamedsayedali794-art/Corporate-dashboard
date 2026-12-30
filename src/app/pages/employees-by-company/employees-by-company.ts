@@ -64,7 +64,6 @@ export class EmployeesByCompany implements OnInit{
     if(this.formAddEmployee.invalid){
       return this.formAddEmployee.markAllAsTouched();
     }
-
     this.requestpending.addEmployee(this.formAddEmployee.value).subscribe({
       next:(res)=>{
         console.log(res);

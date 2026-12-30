@@ -1,4 +1,6 @@
-<!-- <div class="space-y-6 mt-14 p-6">
+
+<div class="space-y-6 mt-14 p-6">
+  <!-- Header -->
   <section
     class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between"
   >
@@ -7,55 +9,8 @@
       <p class="mt-1 text-sm text-slate-500">Review and manage waiyak at Request.</p>
     </div>
 
-    <div class="flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3 ring-1 ring-slate-200">
-      @if (user?.icon) {
-        <img
-          [src]="user?.icon"
-          [alt]="user?.corporateName"
-          class="size-11 rounded-full bg-white object-contain p-1 ring-1 ring-slate-200"
-        />
-      }
-
-      <div class="leading-tight">
-        <p class="text-sm font-semibold text-slate-900">{{ user?.fullName }}</p>
-        <p class="text-xs text-slate-500">{{ user?.corporateName }} · {{ user?.categoryName }}</p>
-      </div>
-
-      <span
-        class="ms-2 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-700 ring-1 ring-teal-600/20"
-      >
-        {{ user?.type }}
-      </span>
-    </div>
-   
-  </section>
-   @if(user?.canManageEmployees===true){
-       <button
-                [routerLink]="['/employeesBycompany',user?.corporateId]"
-                class="rounded-full cursor-pointer bg-teal-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-teal-800"
-              >
-                Employees
-     </button>
-    }
-</div> -->
-
-<div class="space-y-6 mt-14 p-6">
-  <!-- Header -->
-  <section
-    class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between"
-  >
-    <div>
-      <h1 class="mt-1 text-2xl font-bold text-slate-900">
-        Pending Requests
-      </h1>
-      <p class="mt-1 text-sm text-slate-500">
-        Review and manage waiyak at Request.
-      </p>
-    </div>
-
     <!-- User Info + Employees Button -->
     <div class="flex flex-col items-end gap-3">
-
       <!-- User Info -->
       <div class="flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3 ring-1 ring-slate-200">
         @if (user?.icon) {
@@ -70,12 +25,12 @@
           <p class="text-sm font-semibold text-slate-900">
             {{ user?.fullName }}
           </p>
-          <p class="text-xs text-slate-500">
-            {{ user?.corporateName }} · {{ user?.categoryName }}
-          </p>
+          <p class="text-xs text-slate-500">{{ user?.corporateName }} · {{ user?.categoryName }}</p>
         </div>
 
-        <span class="ms-2 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-700 ring-1 ring-teal-600/20">
+        <span
+          class="ms-2 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-700 ring-1 ring-teal-600/20"
+        >
           {{ user?.type }}
         </span>
       </div>
@@ -86,14 +41,12 @@
           [routerLink]="['/employeesBycompany', user?.corporateId]"
           class="rounded-full cursor-pointer bg-teal-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-teal-800"
         >
-         employee management
+          employee management
         </button>
       }
-
     </div>
   </section>
 </div>
-
 
 <div class="bg-white mt-5 container mx-auto border border-slate-200 rounded-xl overflow-hidden">
   <!-- Header -->
@@ -128,7 +81,32 @@
         <tr>
           <th class="text-left px-6 py-4 font-semibold text-slate-600">Name</th>
           <th class="text-left px-6 py-4 font-semibold text-slate-600">National ID</th>
-          <th class="text-left px-6 py-4 font-semibold text-slate-600">Created At</th>
+          <th class="text-left px-6 py-4 font-semibold text-slate-600">
+            <div class="inline-flex justify-center items-center gap-2">
+              Created At
+              <div class="flex flex-col leading-none">
+                <!-- Ascending -->
+                <button
+                  type="button"
+                  (click)="changeAscending(1)"
+                  class="cursor-pointer text-[10px] leading-none text-green-500 hover:text-green-700"
+                  title="Ascending"
+                >
+                  ▲
+                </button>
+
+                <!-- Descending -->
+                <button
+                  type="button"
+                  (click)="changeAscending(2)"
+                  class="cursor-pointer text-[10px] leading-none text-red-500 hover:text-red-700"
+                  title="Descending"
+                >
+                  ▼
+                </button>
+              </div>
+            </div>
+          </th>
           <th class="text-left px-6 py-4 font-semibold text-slate-600">mobile number</th>
           <th class="text-center px-6 py-4 font-semibold text-slate-600">Details</th>
         </tr>
@@ -147,12 +125,13 @@
               {{ item.createdAt | date }}
             </td>
             <td class="px-6 py-4 text-start text-slate-500">
-              {{item.mobileNumber||'--'}}
+              {{ item.mobileNumber || '--' }}
             </td>
             <td class="px-6 py-4 text-center">
               <button
-              [routerLink]="['/DetailsPending',item.id]" 
-              class="bg-[#0f766e] cursor-pointer hover:bg-[#115e59] text-white px-5 py-2 rounded-lg transition cursor-pointer">
+                [routerLink]="['/DetailsPending', item.id]"
+                class="bg-[#0f766e] cursor-pointer hover:bg-[#115e59] text-white px-5 py-2 rounded-lg transition cursor-pointer"
+              >
                 View
               </button>
             </td>
@@ -163,11 +142,44 @@
   </div>
 
   <!-- Footer / Pagination Info -->
-  <div
-    class="flex items-center justify-between border-t border-slate-200 px-6 py-3 text-xs text-slate-500"
-  >
-    <span>Page 1 (Size: 10)</span>
-    <span>Showing 1 of 1</span>
+  <div class="flex flex-wrap items-center justify-center gap-4 border-t border-slate-200 px-5 py-4">
+    <!-- <p class="text-sm text-slate-500">
+            Showing <span class="font-medium text-slate-800">1 to 4</span> of
+            <span class="font-medium text-slate-800">48</span> results
+          </p> -->
+
+    <div class="flex items-center gap-2">
+      <!-- Previous -->
+      <button
+        (click)="goToPage(pageIndex() - 1)"
+        [disabled]="pageIndex() === 1"
+        class="flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <i class="fa-solid fa-chevron-left text-xs"></i>
+      </button>
+
+      <!-- Page Numbers -->
+      @for (page of pages(); track page) {
+        <button
+          (click)="goToPage(page)"
+          [class]="
+            page === pageIndex()
+              ? 'flex size-9 items-center justify-center rounded-lg bg-blue-600 text-sm font-semibold text-white'
+              : 'flex size-9 items-center justify-center rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-50'
+          "
+        >
+          {{ page }}
+        </button>
+      }
+
+      <!-- Next -->
+      <button
+        (click)="goToPage(pageIndex() + 1)"
+        [disabled]="pageIndex() === totalPages() || totalPages() === 0"
+        class="flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+    </div>
   </div>
 </div>
-
